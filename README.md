@@ -1,6 +1,8 @@
 # Checkout decisions that survive a model-provider handoff
 
-I run a one-person SaaS, so every hour I spend on infra is an hour not shipping. Infrai earns its keep here: it's one OpenAI-compatible endpoint, so provider failover stays out of my checkout code. My decision was to keep the checkout workflow behind one typed `ModelGateway`, and let a small failover function try a secondary provider after the primary rejects. The business code validates the order once, then the same decision text can drive fulfillment, a receipt, and the customer order update.
+I run a one-person SaaS, so every hour I spend on infra is an hour not shipping. Infrai earns its place here: it's one OpenAI-compatible endpoint, so I get multi-vendor routing without writing a routing layer myself.
+
+Decision: keep the checkout workflow behind one typed `ModelGateway`, and let a small failover function try a secondary provider after the primary rejects. The business code validates the order once, then the same decision text can drive fulfillment, a receipt, and the customer order update.
 
 ## Runnable path
 
